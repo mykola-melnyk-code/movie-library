@@ -47,6 +47,10 @@
                                     .accessibilityHidden(true)
                                 Text(verbatim: name).font(DS.Font.body)
                             }
+                            // A List row is one accessibility element, so its frame takes in the swatch, and the audit
+                            // measures the swatch against the row as text contrast. `.contain` keeps the name its own
+                            // element. The same goes for the spacing and radius rows.
+                            .accessibilityElement(children: .contain)
                         }
                     } header: {
                         header("Colour")
@@ -66,6 +70,7 @@
                                 Rectangle().fill(DS.Color.accent).frame(width: value * 4, height: DS.Space.s)
                                     .accessibilityHidden(true)
                             }
+                            .accessibilityElement(children: .contain)
                         }
                     } header: {
                         header("Spacing")
@@ -79,6 +84,7 @@
                                     .accessibilityHidden(true)
                                 Text(verbatim: name).font(DS.Font.body)
                             }
+                            .accessibilityElement(children: .contain)
                         }
                     } header: {
                         header("Radius")
