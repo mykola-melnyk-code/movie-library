@@ -1,7 +1,7 @@
 # Дизайн-система
 
-Дизайн-система живе в коді (D-09): токени — у `{{DS_DIR}}/DesignTokens.swift`, кольори — у каталозі ресурсів
-`{{APP_DIR}}/Assets.xcassets/Colors/`. Її каталог — прихований екран `ds-gallery` (у збірці Debug, аргумент
+Дизайн-система живе в коді (D-09): токени — у `App/MovieLibrary/DesignSystem/DesignTokens.swift`, кольори — у каталозі ресурсів
+`App/MovieLibrary/Assets.xcassets/Colors/`. Її каталог — прихований екран `ds-gallery` (у збірці Debug, аргумент
 `-screen ds-gallery`) і `#Preview` кожного компонента. Figma не підтримуємо (D-09, AR-46). Змінювати її допомагає
 навичка `ds-component`, оглядати — навичка `ds-check`. Основу закладено за кадром під час налаштування (D-16).
 
@@ -9,7 +9,7 @@
 
 1. **Спершу системне.** Системні компоненти iOS 26, Liquid Glass, SF Symbols, Human Interface Guidelines (конституція III).
    Своє — коли системного бракує (AR-40).
-2. **Лише токени.** Поза `{{DS_DIR}}` немає сирих кольорів, шрифтів, відступів, радіусів, тривалостей (AR-42). Це перевіряє
+2. **Лише токени.** Поза `App/MovieLibrary/DesignSystem` немає сирих кольорів, шрифтів, відступів, радіусів, тривалостей (AR-42). Це перевіряє
    `scripts/ds_lint.py` і git-хук перед комітом.
 3. **Мінімум власних кольорів** (D-09): фон, текст, акцент. Під Liquid Glass колір дають постери.
 4. **Контраст тексту щонайменше 4,5:1** у світлій і темній темі (конституція V, AR-34).
@@ -21,8 +21,8 @@
 ## Будова
 
 ```
-{{APP_DIR}}/Assets.xcassets/Colors/   набори кольорів: Any, Dark, High Contrast (D-09)
-{{DS_DIR}}/
+App/MovieLibrary/Assets.xcassets/Colors/   набори кольорів: Any, Dark, High Contrast (D-09)
+App/MovieLibrary/DesignSystem/
   DesignTokens.swift                  простір імен DS: DS.Color, DS.Space, DS.Radius, DS.Font, DS.Motion
   Components/                         компоненти DS…
   Gallery/DSGalleryView.swift         каталог компонентів (лише Debug)
