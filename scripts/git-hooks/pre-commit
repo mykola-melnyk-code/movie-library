@@ -1,0 +1,16 @@
+#!/bin/sh
+# Fast checks before every commit (AR-42, AR-67). Installed by SETUP.md, step 4:
+#   git config core.hooksPath scripts/git-hooks
+# Never bypass with --no-verify: fix the cause.
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! python3 scripts/ds_lint.py --staged; then
+    echo "pre-commit: raw design values outside the design system. Use tokens, or '// ds-lint: ignore <reason>'."
+    exit 1
+fi
+
+if ! python3 scripts/check_docs.py --quiet; then
+    echo "pre-commit: fix the document problems above."
+    exit 1
+fi

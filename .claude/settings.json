@@ -1,0 +1,81 @@
+{
+    "permissions": {
+        "deny": [
+            "Read(./Config/Secrets.xcconfig)",
+            "Edit(./Config/Secrets.xcconfig)",
+            "Bash(git push)",
+            "Bash(git push *)",
+            "Bash(git push --force *)"
+        ],
+        "ask": [
+            "Bash(git tag *)",
+            "Bash(git reset --hard *)",
+            "Bash(git rebase *)",
+            "Bash(git clean *)",
+            "Bash(git branch -D *)"
+        ],
+        "allow": [
+            "Bash(git status*)",
+            "Bash(git diff*)",
+            "Bash(git log*)",
+            "Bash(git show*)",
+            "Bash(git branch*)",
+            "Bash(scripts/check.sh*)",
+            "Bash(scripts/shots.sh*)",
+            "Bash(python3 scripts/ds_lint.py*)",
+            "Bash(python3 scripts/check_docs.py*)",
+            "Bash(python3 scripts/rules_for.py*)",
+            "Bash(xcodebuild -list*)",
+            "Bash(xcodebuild -version*)",
+            "Bash(xcrun simctl list*)",
+            "Bash(git add*)",
+            "Bash(git switch*)",
+            "Bash(git commit*)",
+            "Bash(git mv*)",
+            "Bash(git merge*)",
+            "Bash(xcrun swift-format*)",
+            "Bash(xcodebuild*)",
+            "Bash(xcrun xcresulttool*)",
+            "Bash(xcrun simctl*)",
+            "Bash(.specify/scripts/bash/*)"
+        ]
+    },
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "Bash",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_bash.py\""
+                    }
+                ]
+            }
+        ],
+        "UserPromptSubmit": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/task_anchor.py\" prompt"
+                    }
+                ]
+            }
+        ],
+        "SessionStart": [
+            {
+                "matcher": "startup|resume|clear|compact",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/task_anchor.py\" session"
+                    }
+                ]
+            }
+        ]
+    },
+    "statusLine": {
+        "type": "command",
+        "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/statusline.py\""
+    }
+}

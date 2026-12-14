@@ -1,0 +1,32 @@
+# Secrets (D-08, AR-59): only Config/Secrets.example.xcconfig is in git
+Config/Secrets.xcconfig
+Secrets.xcconfig
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+
+# Spec Kit: which feature the commands work on, per checkout (the task anchor names it)
+.specify/feature.json
+
+# Claude Code: local, machine-specific files (path to the private repo etc.)
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+
+# Build output (scripts write here too: build/DerivedData, build/logs, build/shots)
+build/
+DerivedData/
+
+# Xcode per-user files
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store

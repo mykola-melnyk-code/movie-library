@@ -1,0 +1,6 @@
+# Screens for scripts/shots.sh and the accessibility audit UI test (AR-50).
+# One line per screen and scenario: <screen> <scenario>
+# Every screen gets its state scenarios (AR-29): default, empty, error, long, …
+# The same pairs must be listed in the accessibility audit UI test (check_docs.py checks it).
+
+ds-gallery default
