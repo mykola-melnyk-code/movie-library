@@ -4,3 +4,4 @@
 # The same pairs must be listed in the accessibility audit UI test (check_docs.py checks it).
 
 ds-gallery default
+app default

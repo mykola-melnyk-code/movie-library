@@ -9,9 +9,25 @@ import SwiftUI
 
 @main
 struct MovieLibraryApp: App {
+    init() {
+        #if DEBUG
+            if LaunchOptions.isAutomated {
+                UIView.setAnimationsEnabled(false)
+            }
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            #if DEBUG
+                if let screen = LaunchOptions.screen {
+                    DebugScreen(screen: screen, scenario: LaunchOptions.scenario)
+                } else {
+                    ContentView()
+                }
+            #else
+                ContentView()
+            #endif
         }
     }
 }
